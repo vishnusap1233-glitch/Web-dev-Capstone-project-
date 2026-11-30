@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar & Crumb Bakery</title>
+    
+    <!-- 3 Google Fonts matching the creamy candy aesthetic -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DECORATIVE BACKGROUND BLOBS (Position: Fixed & Z-Index: -1) -->
+    <div class="blob blob-pink"></div>
+    <div class="blob blob-mint"></div>
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="navbar">
+        <div class="logo">Sugar <span class="script-word">&amp;</span> Crumb</div>
+        <nav class="nav-links">
+            <a class="nav-item" href="#hero">Home</a>
+            <a class="nav-item" href="#specials">3 Specialties</a>
+            <a class="nav-item" href="#menu-gallery">Menu</a>
+            <a class="nav-item" href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER (Flexbox + Organic Border Radius) -->
+    <section id="hero">
+        <div class="hero-text">
+            <span class="pill-badge">Freshly Baked Every Morning</span>
+            <h1 class="main-heading">Sweet Moments Baked With <span class="script-word">Love</span></h1>
+            <p class="hero-desc">Handcrafted pastel desserts, chilled liquid sweets, and colorful artisan candies made with real vanilla and rich cocoa.</p>
+            <a class="btn-pink" href="#specials">Explore Specialties</a>
+            <a class="btn-cream" href="#menu-gallery">View Menu</a>
+        </div>
+
+        <div class="hero-photo-box">
+            <img class="organic-img" src="hero.jpg" alt="Bakery Hero">
+        </div>
+    </section>
+
+    <!-- 3 OVERLAPPING 3D CARDS (Z-Index Elevation on Hover) -->
+    <section id="specials">
+        <h2 class="section-title">Our 3 Sweet Categories</h2>
+        <p class="section-subtitle">Hover over any card to lift it in 3D and bring it to the front!</p>
+
+        <div class="cards-row">
+            <!-- CARD 1: DESSERTS -->
+            <div class="card card-1">
+                <div class="card-img-box">
+                    <img class="card-pic" src="desserts.jpg" alt="Desserts">
+                </div>
+                <span class="tag tag-pink">Warm &amp; Fluffy</span>
+                <h3 class="card-title">Desserts</h3>
+                <p class="card-desc">Soft strawberry shortcakes, fudgy brownies, and whipped cream pastries.</p>
+            </div>
+
+            <!-- CARD 2: LIQUID SWEETS (Starts on top with higher z-index) -->
+            <div class="card card-2">
+                <div class="card-img-box">
+                    <img class="card-pic" src="liquids.jpg" alt="Liquid Sweets">
+                </div>
+                <span class="tag tag-mint">Chilled &amp; Creamy</span>
+                <h3 class="card-title">Liquid Sweets</h3>
+                <p class="card-desc">Thick vanilla bean milkshakes, iced caramel lattes, and berry smoothies.</p>
+            </div>
+
+            <!-- CARD 3: CANDIES -->
+            <div class="card card-3">
+                <div class="card-img-box">
+                    <img class="card-pic" src="candies.jpg" alt="Candies">
+                </div>
+                <span class="tag tag-gold">Sweet &amp; Tangy</span>
+                <h3 class="card-title">Candies</h3>
+                <p class="card-desc">Hand-spun rainbow lollipops, pastel fruit gummies, and sugar drops.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU GALLERY SECTION (CSS Grid) -->
+    <section id="menu-gallery">
+        <h2 class="section-title">Fresh From The Oven</h2>
+        <p class="section-subtitle">Daily favorites ready for pickup or table service</p>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img class="menu-pic" src="macarons.jpg" alt="Macarons">
+                <div class="menu-info">
+                    <h4 class="item-title">Rose Berry Macarons</h4>
+                    <span class="price-tag">$6.50</span>
+                    <p class="item-desc">Crisp almond shells filled with silky raspberry buttercream.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img class="menu-pic" src="shake.jpg" alt="Mint Shake">
+                <div class="menu-info">
+                    <h4 class="item-title">Mint Choco Shake</h4>
+                    <span class="price-tag">$5.75</span>
+                    <p class="item-desc">Creamy mint ice cream blended with dark chocolate shavings.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img class="menu-pic" src="tart.jpg" alt="Caramel Tart">
+                <div class="menu-info">
+                    <h4 class="item-title">Salted Caramel Tart</h4>
+                    <span class="price-tag">$7.00</span>
+                    <p class="item-desc">Buttery shortbread crust layered with golden caramel and sea salt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & SWEET ORDER FORM SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Send Us A Sweet Note</h2>
+        <p class="section-subtitle">Have a custom cake request or question? Fill out the form below!</p>
+
+        <form class="contact-form" onsubmit="showMessage(event)">
+            <label class="form-label" for="customer-name">Your Name</label>
+            <input class="form-input" type="text" id="customer-name" placeholder="Enter your full name" required>
+
+            <label class="form-label" for="customer-email">Email Address</label>
+            <input class="form-input" type="email" id="customer-email" placeholder="you@example.com" required>
+
+            <label class="form-label" for="treat-choice">Favorite Treat Category</label>
+            <select class="form-input" id="treat-choice">
+                <option value="Desserts">Desserts (Cakes &amp; Brownies)</option>
+                <option value="Liquid Sweets">Liquid Sweets (Shakes &amp; Smoothies)</option>
+                <option value="Candies">Candies (Lollipops &amp; Gummies)</option>
+            </select>
+
+            <label class="form-label" for="customer-msg">Your Message</label>
+            <textarea class="form-textarea" id="customer-msg" rows="4" placeholder="Write your message or custom order details..."></textarea>
+
+            <button class="submit-btn" type="submit">Send Message</button>
+
+            <!-- JavaScript displays the confirmation output here -->
+            <p id="form-output"></p>
+        </form>
+    </section>
+
+    <!-- FOOTER (Display: Block) -->
+    <footer id="footer">
+        <p class="footer-text">Sugar &amp; Crumb Bakery • 42 Vanilla Lane • Open Daily 9 AM – 9 PM</p>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
